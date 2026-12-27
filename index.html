@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://apnasaurav.github.io/Portfolio/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="%PAGE_DESCRIPTION%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%PAGE_TITLE%" />
+    <meta property="og:description" content="%PAGE_DESCRIPTION%" />
+    <title>%PAGE_TITLE%</title>
+    <script>
+      // Pick the theme and lightweight layout before the first paint.
+      ;(function () {
+        function matches(query) {
+          return typeof window.matchMedia === 'function' && window.matchMedia(query).matches
+        }
+        var network = navigator.connection
+        var slowNetwork = network && ['slow-2g', '2g', '3g'].indexOf(network.effectiveType) !== -1
+        var saveData = (network && network.saveData) || matches('(prefers-reduced-data: reduce)')
+        if (saveData || slowNetwork || navigator.deviceMemory <= 2) {
+          document.documentElement.dataset.lite = ''
+        }
+        var saved = null
+        try {
+          saved = localStorage.getItem('theme')
+        } catch (error) {
+          console.warn('Browser storage is unavailable. Using the system theme.', error)
+        }
+        var dark = saved === 'dark' || (saved !== 'light' && matches('(prefers-color-scheme: dark)'))
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
+    <style>
+      @import './src/index.css';
+    </style>
+  </head>
+  <body id="top">
+    <!--portfolio-->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

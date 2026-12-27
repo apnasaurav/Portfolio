@@ -1,0 +1,60 @@
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}
+
+html { color-scheme: light; }
+
+body {
+  background: white;
+  color: #171717;
+  font: 10pt/1.4 'Geist Variable', Arial, sans-serif;
+}
+
+/* Use the reading order of the page, without the screen grids or cards. */
+:where(.shell, .shell *) {
+  all: revert;
+  margin: 0;
+  padding: 0;
+}
+
+nav, footer, img, svg, .portrait, .eyebrow, h1 span, .specialties, .tagline, .actions,
+.impact, .project-preview, .tech-list, #credentials h3 {
+  display: none;
+}
+
+.shell *::before, .shell *::after { content: none; }
+ul { list-style: none; }
+a { color: #1749aa; text-decoration: none; }
+h1 { font-size: 24pt; letter-spacing: -0.04em; }
+h3 { font-size: 11pt; }
+
+h2 {
+  margin: 11pt 0 5pt;
+  padding-bottom: 2pt;
+  border-bottom: 0.75pt solid #c4cad4;
+  font-size: 13pt;
+}
+
+.print-role { font-size: 12pt; font-weight: 500; }
+.print-contact, .organisations { display: flex; gap: 14pt; }
+.print-contact { margin: 4pt 0 6pt; }
+.job > div:first-child { display: grid; grid-template-columns: 1fr auto; }
+.organisations { grid-column: 1 / -1; }
+.organisations span:first-child { font-weight: 600; margin-right: 4pt; }
+.job-points { margin-top: 4pt; padding-left: 12pt; list-style: disc; }
+.job-points li + li { margin-top: 2pt; }
+
+.project { margin-top: 6pt; }
+.project > div:last-child { display: grid; grid-template-columns: 1fr auto; }
+.project p { grid-column: 1 / -1; }
+.project-links { grid-area: 1 / 2; font-size: 9pt; }
+.project-links a + a { margin-left: 8pt; }
+
+.skill-group { display: grid; grid-template-columns: 120pt 1fr; }
+.skill-group h3 { font-size: inherit; }
+.skill-group li, .credential p { display: inline; }
+.skill-group li:not(:last-child)::after { content: ', '; }
+.credential { display: flex; justify-content: space-between; }
+.credential p::before { content: ' / '; color: #64748b; }
+.credential div > :first-child { font-weight: 600; }
