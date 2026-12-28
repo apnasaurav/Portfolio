@@ -45,8 +45,12 @@ download, clear `profile.resume` and remove the PDF from `public/`.
 ## Publish
 
 Pushes to `main` run the [Pages workflow](.github/workflows/deploy.yml) with Node 24.
-Only `dist/` is published to [GitHub Pages](https://apnasaurav.github.io/Portfolio/).
+Only `dist/` is published to [thesaurav.space](https://thesaurav.space/).
 The build also serves the public resume at the previous `assets/resume.pdf` URL.
+
+Namecheap BasicDNS points the apex domain to GitHub Pages and `www` to
+`apnasaurav.github.io`. The custom domain is set in the repository's
+**Settings > Pages**. The Actions deployment does not use a `CNAME` file.
 
 ## License
 
