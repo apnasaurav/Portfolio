@@ -40,11 +40,12 @@ Logos come from [Devicon](https://devicon.dev) (MIT) and [Simple Icons](https://
 
 ### Refresh the resume
 
-The download is a static PDF of the site's print layout. After editing the
-content, open the local preview and print to PDF (A4, 100% scale, browser headers
-and footers off). Check that it fits on one page, then replace
-`public/Saurav-Kumar-Resume.pdf`. Only use public information. To hide the
-download, clear `profile.resume` and remove the PDF from `public/`.
+The [downloadable resume](./public/Saurav-Kumar-Resume.pdf) is a separate
+one-page A4 PDF. Unlike the site's print view, it lists the internship and
+trainee roles separately and focuses on cloud reliability projects. Use only
+public details, check the dates and links, and replace the PDF at the same
+path to preserve both download URLs. To hide the download, clear
+`profile.resume` and remove the PDF from `public/`.
 
 ## Publish
 
