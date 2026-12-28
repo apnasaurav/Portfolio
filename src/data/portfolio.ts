@@ -95,6 +95,7 @@ export interface Image {
   height: number
 }
 
+/** Builds a WebP source set from width-suffixed variants and the unsuffixed original. */
 function webp(path: string, width: number, height: number, smallerWidths: number[]) {
   const src = `images/${path}.webp`
   const variants = smallerWidths.map((size) => `images/${path}-${size}.webp ${size}w`)

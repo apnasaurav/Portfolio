@@ -3,6 +3,7 @@ import Icon from './Icon.tsx'
 
 const year = new Date().getFullYear()
 
+/** Keeps the email link usable even when the copy button is unavailable. */
 export default function Footer() {
   return (
     <footer id="contact">

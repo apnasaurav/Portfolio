@@ -12,6 +12,7 @@ const paths = {
   award: 'M19 9A7 7 0 1 1 5 9a7 7 0 0 1 14 0Zm-11 6-1 7 5-3 5 3-1-7',
 }
 
+/** Draws a decorative SVG that inherits the surrounding text color. */
 export default function Icon({ name, className = 'size-4' }: { name: keyof typeof paths; className?: string }) {
   return (
     <svg

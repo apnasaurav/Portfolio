@@ -1,6 +1,7 @@
 import { profile, sections } from '../data/portfolio.ts'
 import Icon from './Icon.tsx'
 
+/** Builds in-page links from the section IDs and provides a shortcut past the introduction. */
 export default function Nav() {
   return (
     <nav aria-label="Main" className="sticky top-0 z-10 border-b border-line bg-background">

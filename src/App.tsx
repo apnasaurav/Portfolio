@@ -6,6 +6,7 @@ import Nav from './components/Nav.tsx'
 import Projects from './components/Projects.tsx'
 import Stack from './components/Stack.tsx'
 
+/** Sets the reading order shared by the static site and the printed resume. */
 export default function App() {
   return (
     <>

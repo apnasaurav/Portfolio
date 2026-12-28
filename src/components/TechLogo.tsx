@@ -20,6 +20,7 @@ export default function TechLogo({ id, className }: TechLogoProps) {
   )
 }
 
+/** Labels a technology list by its role in a job or project. */
 export function TechList({ ids, label }: { ids: TechId[]; label: string }) {
   return (
     <ul aria-label={label} className="tech-list flex flex-wrap gap-x-4 gap-y-2">

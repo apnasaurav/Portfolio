@@ -1,6 +1,7 @@
 import { impact, profile } from '../data/portfolio.ts'
 import Icon from './Icon.tsx'
 
+/** Pairs the on-screen introduction and impact figures with print-only resume details. */
 export default function Header() {
   return (
     <header>
@@ -27,25 +28,7 @@ export default function Header() {
             <a href={profile.github}>{profile.github.replace('https://', '')}</a>
           </div>
           <p className="hidden print:block">{profile.resumeSummary}</p>
-          <div className="actions enter step-3">
-            {profile.resume && (
-              <a href={profile.resume} download className="button button-primary">
-                <Icon name="download" className="size-4.5" />
-                <span><span className="max-sm:sr-only">Download </span>Resume</span>
-              </a>
-            )}
-            <a href={`mailto:${profile.email}`} className="button">
-              <Icon name="mail" className="size-4.5" /> Email me
-            </a>
-            <a href={profile.linkedin} className="social" title="LinkedIn">
-              <img src="images/logos/companies/linkedin.svg" alt="" width="20" height="20" />
-              <span className="max-lg:sr-only">LinkedIn</span>
-            </a>
-            <a href={profile.github} className="social" title="GitHub">
-              <img src="images/logos/tech/github.svg" alt="" className="logo-mono" width="21" height="21" />
-              <span className="max-lg:sr-only">GitHub</span>
-            </a>
-          </div>
+          <HeaderActions />
         </div>
       </div>
       <dl className="impact enter step-3" aria-label="Impact">
@@ -57,5 +40,30 @@ export default function Header() {
         ))}
       </dl>
     </header>
+  )
+}
+
+/** Retains accessible names for the optional resume download and icon-only social links. */
+function HeaderActions() {
+  return (
+    <div className="actions enter step-3">
+      {profile.resume && (
+        <a href={profile.resume} download className="button button-primary">
+          <Icon name="download" className="size-4.5" />
+          <span><span className="max-sm:sr-only">Download </span>Resume</span>
+        </a>
+      )}
+      <a href={`mailto:${profile.email}`} className="button">
+        <Icon name="mail" className="size-4.5" /> Email me
+      </a>
+      <a href={profile.linkedin} className="social" title="LinkedIn">
+        <img src="images/logos/companies/linkedin.svg" alt="" width="20" height="20" />
+        <span className="max-lg:sr-only">LinkedIn</span>
+      </a>
+      <a href={profile.github} className="social" title="GitHub">
+        <img src="images/logos/tech/github.svg" alt="" className="logo-mono" width="21" height="21" />
+        <span className="max-lg:sr-only">GitHub</span>
+      </a>
+    </div>
   )
 }

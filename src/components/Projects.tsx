@@ -3,6 +3,7 @@ import Icon from './Icon.tsx'
 import Section from './Section.tsx'
 import TechLogo, { TechList } from './TechLogo.tsx'
 
+/** Preserves the selected project order across the single- and two-column layouts. */
 export default function Projects() {
   return (
     <Section id="projects">
@@ -13,6 +14,7 @@ export default function Projects() {
   )
 }
 
+/** Gives repeated links such as "View code" a project-specific accessible name. */
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project" data-reveal>
@@ -37,6 +39,7 @@ function ProjectCard({ project }: { project: Project }) {
   )
 }
 
+/** Renders a responsive screenshot, phone gallery or deployment diagram for a project. */
 function Preview({ preview }: { preview: Project['preview'] }) {
   if (preview.kind === 'screenshot') {
     return (

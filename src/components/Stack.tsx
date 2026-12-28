@@ -2,6 +2,7 @@ import { stack, tech } from '../data/portfolio.ts'
 import Section from './Section.tsx'
 import TechLogo from './TechLogo.tsx'
 
+/** Groups skills by area and resolves each technology ID to its logo and display name. */
 export default function Stack() {
   return (
     <Section id="stack">

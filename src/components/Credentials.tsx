@@ -3,6 +3,7 @@ import Icon from './Icon.tsx'
 import Section from './Section.tsx'
 import TechLogo from './TechLogo.tsx'
 
+/** Groups credentials and awards, linking to verification pages when available. */
 export default function Credentials() {
   return (
     <Section id="credentials">

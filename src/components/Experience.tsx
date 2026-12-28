@@ -2,6 +2,7 @@ import { jobs } from '../data/portfolio.ts'
 import Section from './Section.tsx'
 import { TechList } from './TechLogo.tsx'
 
+/** Distinguishes the employer and client for each role alongside its impact and tools. */
 export default function Experience() {
   return (
     <Section id="experience">
