@@ -297,6 +297,13 @@
     .specialties { font-size: clamp(1.125rem, 2.15vw, 1.65rem); }
   }
 
+  @media screen and (width > 80rem) {
+    /* Scale type and spacing together up to a 160rem viewport. */
+    html { font-size: min(75% + 0.3125vw, 125%); }
+    .shell { max-width: min(90vw, 84rem); }
+    .portrait { max-width: min(20rem, 352px); }
+  }
+
   @media (max-width: 23rem) {
     .shell { padding-inline: 1rem; }
     .button { gap: 0.35rem; padding-inline: 0.5rem; }

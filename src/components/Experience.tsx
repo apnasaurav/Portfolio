@@ -33,7 +33,7 @@ export default function Experience() {
           </div>
           <div>
             <p className="text-lg font-semibold">{job.context}</p>
-            <ul className="job-points my-5 max-w-[65ch] list-disc space-y-3 pl-5 marker:text-accent">
+            <ul className="job-points my-5 max-w-[65ch] list-disc space-y-3 pl-5 marker:text-accent xl:max-w-[75ch]">
               {job.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
             <TechList ids={job.tech} label="Tools" />

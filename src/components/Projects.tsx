@@ -42,7 +42,7 @@ function Preview({ preview }: { preview: Project['preview'] }) {
     return (
       <img
         {...preview.image}
-        sizes="auto, (min-width: 48rem) min(34rem, 50vw), calc(100vw - 2.5rem)"
+        sizes="auto, (min-width: 48rem) min(49rem, 45vw), calc(100vw - 2.5rem)"
         loading="lazy"
         decoding="async"
         className="w-full"
@@ -57,7 +57,7 @@ function Preview({ preview }: { preview: Project['preview'] }) {
           <img
             key={image.src}
             {...image}
-            sizes="auto, (min-width: 48rem) min(10rem, 14vw), 27vw"
+            sizes="auto, (min-width: 48rem) min(13.5rem, 12.5vw), 27vw"
             loading="lazy"
             decoding="async"
             className="min-w-0 flex-1 rounded-lg border border-line"

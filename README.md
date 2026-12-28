@@ -10,6 +10,10 @@ request. When the browser reports Data Saver, a 3G or slower connection, or at
 most 2 GB of device memory, the page uses system fonts and a single, immediately
 visible intro animation. The print layout is unchanged.
 
+Above 80rem, the layout, type and spacing grow together. Project previews
+reserve their 16:9 space and use native lazy loading so the browser can fetch
+images before they scroll into view.
+
 ```sh
 npm ci
 npm run dev      # local preview
