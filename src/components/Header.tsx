@@ -1,45 +1,45 @@
 import { impact, profile } from '../data/portfolio.ts'
 import Icon from './Icon.tsx'
 
-/** Pairs the on-screen introduction and impact figures with print-only resume details. */
+/** Groups the profile and its impact figures in a single page banner. */
 export default function Header() {
   return (
     <header>
-      <div className="hero">
-        <div className="portrait enter step-1">
-          <img {...profile.photo} sizes="(min-width: 48rem) 20rem, 7rem" fetchPriority="high" decoding="async" />
-        </div>
-        <div className="min-w-0">
-          <p className="eyebrow enter flex items-center gap-1.5 max-md:justify-center">
-            <Icon name="pin" className="size-4 text-accent" /> {profile.location}
-          </p>
-          <h1 className="enter step-1">
-            {profile.name}<span aria-hidden="true" className="text-accent">.</span>
-          </h1>
-          <ul className="specialties enter step-2" aria-label="Specialties">
-            {profile.specialties.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-          <p className="tagline enter step-2">{profile.tagline}</p>
-          <p className="print-role hidden">{profile.role}</p>
-          <div className="print-contact hidden">
-            <span>{profile.location}</span>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href={profile.linkedin}>{profile.linkedin.replace('https://www.', '')}</a>
-            <a href={profile.github}>{profile.github.replace('https://', '')}</a>
-          </div>
-          <p className="hidden print:block">{profile.resumeSummary}</p>
-          <HeaderActions />
-        </div>
-      </div>
-      <dl className="impact enter step-3" aria-label="Impact">
-        {impact.map(({ value, unit, label }) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}<span>{unit}</span></dd>
-          </div>
-        ))}
-      </dl>
+      <Introduction />
+      <ImpactStats />
     </header>
+  )
+}
+
+/** Provides the on-screen introduction and the printed resume's summary and contact details. */
+function Introduction() {
+  return (
+    <div className="hero">
+      <div className="portrait enter step-1">
+        <img {...profile.photo} sizes="(min-width: 48rem) 20rem, 7rem" fetchPriority="high" decoding="async" />
+      </div>
+      <div className="min-w-0">
+        <p className="eyebrow enter flex items-center gap-1.5 max-md:justify-center">
+          <Icon name="pin" className="size-4 text-accent" /> {profile.location}
+        </p>
+        <h1 className="enter step-1">
+          {profile.name}<span aria-hidden="true" className="text-accent">.</span>
+        </h1>
+        <ul className="specialties enter step-2" aria-label="Specialties">
+          {profile.specialties.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <p className="tagline enter step-2">{profile.tagline}</p>
+        <p className="print-role hidden">{profile.role}</p>
+        <div className="print-contact hidden">
+          <span>{profile.location}</span>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          <a href={profile.linkedin}>{profile.linkedin.replace('https://www.', '')}</a>
+          <a href={profile.github}>{profile.github.replace('https://', '')}</a>
+        </div>
+        <p className="hidden print:block">{profile.resumeSummary}</p>
+        <HeaderActions />
+      </div>
+    </div>
   )
 }
 
@@ -65,5 +65,19 @@ function HeaderActions() {
         <span className="max-lg:sr-only">GitHub</span>
       </a>
     </div>
+  )
+}
+
+/** Pairs each headline figure with its label in a description list. */
+function ImpactStats() {
+  return (
+    <dl className="impact enter step-3" aria-label="Impact">
+      {impact.map(({ value, unit, label }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}<span>{unit}</span></dd>
+        </div>
+      ))}
+    </dl>
   )
 }
